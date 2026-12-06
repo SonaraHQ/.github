@@ -44,7 +44,7 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 
 #### SonaPlayer
 
-- Marker handlers can learn about every seek, so a lyrics plugin can follow a backwards seek.
+- Marker handlers learn about every seek, so live lyrics (with SonaLyrics) keep working after seeking backwards.
 - HTTP 308 redirects work, and partial responses no longer cut tracks short.
 - Ogg files with several streams play, including files with cover art before the audio.
 - Untagged local files use their file name as the title.
@@ -54,6 +54,7 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 - When a lyrics source fails, the next one is asked, and a song no source has lyrics for gets "no lyrics" instead of an error.
 - Live lyrics report "no lyrics" when every source failed, instead of staying silent.
 - A live lyrics subscription ends with its player, so a new player in the same guild doesn't get lyrics it never asked for.
+- On SonaLink, live lyrics follow a backwards seek, using SonaPlayer's seek events.
 
 #### Sonara-API
 
@@ -76,7 +77,7 @@ lavalink:
   plugins:
     - dependency: "com.github.SonaraHQ:SonaraSrc:1.1.2"
       repository: "https://jitpack.io"
-    - dependency: "com.github.SonaraHQ.SonaLyrics:lavalyrics-plugin:1b4b181ade"
+    - dependency: "com.github.SonaraHQ.SonaLyrics:lavalyrics-plugin:1.0.0"
       repository: "https://jitpack.io"
 ```
 
