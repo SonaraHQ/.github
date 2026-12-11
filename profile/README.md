@@ -77,7 +77,7 @@ lavalink:
   plugins:
     - dependency: "com.github.SonaraHQ:SonaraSrc:1.1.2"
       repository: "https://jitpack.io"
-    - dependency: "com.github.SonaraHQ.SonaLyrics:lavalyrics-plugin:1.0.1"
+    - dependency: "com.github.SonaraHQ.SonaLyrics:lavalyrics-plugin:1.1.0"
       repository: "https://jitpack.io"
 ```
 
