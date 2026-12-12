@@ -20,7 +20,7 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 
 | Repository | Language | What it is |
 |---|---|---|
-| [**SonaLink**](https://github.com/SonaraHQ/SonaLink) | Kotlin | Audio sending node for Discord, forked from Lavalink 4.2.2. It keeps the v4 REST and WebSocket API, so Lavalink clients and plugins connect unchanged. |
+| [**SonaLink**](https://github.com/SonaraHQ/SonaLink) | Kotlin | Audio sending node for Discord, forked from Lavalink and up to date with 4.3.0. It keeps the v4 REST and WebSocket API, so Lavalink clients and plugins connect unchanged. |
 | [**SonaraSrc**](https://github.com/SonaraHQ/SonaraSrc) | Java | Lavalink plugin that loads tracks from Spotify, Apple Music, Deezer, Tidal, SoundCloud and 11 more services, and plays them directly or through mirror providers such as YouTube. Forked from PulseLink. |
 | [**SonaPlayer**](https://github.com/SonaraHQ/SonaPlayer) | Java | Fork of Lavaplayer 2.2.7 with fixes still waiting upstream. Same packages and API, published under its own JitPack coordinates. |
 | [**SonaLyrics**](https://github.com/SonaraHQ/SonaLyrics) | Java, Kotlin | Fork of LavaLyrics, the Lavalink lyrics plugin, with fixes still waiting upstream. Same packages, plugin name and API, published under its own JitPack coordinates. |
@@ -34,11 +34,14 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 - Discord gets the speaking stop signal again.
 - Java 25, Spring Boot 4.2 and Kotlin 2.4, with a jar 6 MB lighter than Lavalink's.
 - Docker images for amd64 and arm64, in Ubuntu, Alpine and distroless variants.
+- It starts when a plugin repository is unreachable, and keeps the installed plugin until the new version is downloaded.
 
 #### SonaraSrc
 
 - Spotify without a third-party server: the official Web API covers tracks, albums, artists and search, and your Sonara-API covers playlists, recommendations and lyrics.
 - Spotify-made playlists (Daily Mix, Discover Weekly, Top 50, radios) load through Sonara-API, although the public Web API blocks them.
+- An optional SonaMeta server loads Spotify, Deezer and Apple Music links, playlists, searches and recommendations before the native sources, without the Spotify Web API.
+- Mirrored tracks play the same recording: a karaoke, sped up or remix version found by a title search no longer replaces the song.
 - Lyrics from Spotify, Deezer, LRCLIB, Genius and YouTube Music, served through SonaLyrics.
 - Logins in configured URLs go out as headers and stay out of the logs.
 
@@ -75,7 +78,7 @@ docker run -d -p 2333:2333 -v ./application.yml:/opt/Lavalink/application.yml gh
 ```yaml
 lavalink:
   plugins:
-    - dependency: "com.github.SonaraHQ:SonaraSrc:1.1.2"
+    - dependency: "com.github.SonaraHQ:SonaraSrc:1.3.0"
       repository: "https://jitpack.io"
     - dependency: "com.github.SonaraHQ.SonaLyrics:lavalyrics-plugin:1.1.0"
       repository: "https://jitpack.io"
