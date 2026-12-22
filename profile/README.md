@@ -73,12 +73,14 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 docker run -d -p 2333:2333 -v ./application.yml:/opt/Lavalink/application.yml ghcr.io/sonarahq/sonalink:1
 ```
 
+Without Docker, put `SonaLink.jar`, `start.bat` or `start.sh` from the [latest release](https://github.com/SonaraHQ/SonaLink/releases/latest) and your `application.yml` in one folder. Double-click `start.bat` on Windows, or run `sh start.sh` on Linux and macOS.
+
 2. Add SonaraSrc, and SonaLyrics for lyrics, to the same `application.yml`:
 
 ```yaml
 lavalink:
   plugins:
-    - dependency: "com.github.SonaraHQ:SonaraSrc:1.3.0"
+    - dependency: "com.github.SonaraHQ:SonaraSrc:1.3.1"
       repository: "https://jitpack.io"
     - dependency: "com.github.SonaraHQ.SonaLyrics:lavalyrics-plugin:1.1.0"
       repository: "https://jitpack.io"
@@ -88,6 +90,10 @@ lavalink:
 4. For Spotify, host your own Sonara-API with its [README](https://github.com/SonaraHQ/Sonara-API#readme).
 
 Any Lavalink client connects to SonaLink, and the [Lavalink documentation](https://lavalink.dev) covers the server configuration.
+
+### Contributing
+
+Start from the `dev` branch of the repository you want to change, and open your pull request against it. `dev` is kept up to date with the main branch, and every change is tested there before a release.
 
 ### Credits
 
