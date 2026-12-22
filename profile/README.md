@@ -32,7 +32,7 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 
 - Pauses, skips and gaps between tracks no longer build up delay in Discord clients, so playback stops speeding up to catch up.
 - Discord gets the speaking stop signal again.
-- Java 25, Spring Boot 4.2 and Kotlin 2.4, with a jar 6 MB lighter than Lavalink's.
+- Java 25, Spring Boot 4.2 and Kotlin 2.5.
 - Docker images for amd64 and arm64, in Ubuntu, Alpine and distroless variants.
 - It starts when a plugin repository is unreachable, and keeps the installed plugin until the new version is downloaded.
 
@@ -51,6 +51,7 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 - HTTP 308 redirects work, and partial responses no longer cut tracks short.
 - Ogg files with several streams play, including files with cover art before the audio.
 - Untagged local files use their file name as the title.
+- SoundCloud tracks play again: SoundCloud now serves them only as AAC over HLS.
 
 #### SonaLyrics
 
