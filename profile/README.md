@@ -81,7 +81,7 @@ Without Docker, put `SonaLink.jar`, `start.bat` or `start.sh` from the [latest r
 ```yaml
 lavalink:
   plugins:
-    - dependency: "com.github.SonaraHQ:SonaraSrc:1.3.1"
+    - dependency: "com.github.SonaraHQ:SonaraSrc:1.3.2"
       repository: "https://jitpack.io"
     - dependency: "com.github.SonaraHQ.SonaLyrics:lavalyrics-plugin:1.1.0"
       repository: "https://jitpack.io"
