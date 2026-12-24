@@ -4,7 +4,7 @@
 
 ### Lavalink tools for Discord music bots.
 
-[**SonaLink**](https://github.com/SonaraHQ/SonaLink) · [**SonaraSrc**](https://github.com/SonaraHQ/SonaraSrc) · [**SonaPlayer**](https://github.com/SonaraHQ/SonaPlayer) · [**SonaLyrics**](https://github.com/SonaraHQ/SonaLyrics) · [**Sonara-API**](https://github.com/SonaraHQ/Sonara-API)
+[**SonaLink**](https://github.com/SonaraHQ/SonaLink) · [**SonaraSrc**](https://github.com/SonaraHQ/SonaraSrc) · [**SonaLyrics**](https://github.com/SonaraHQ/SonaLyrics) · [**Sonara-API**](https://github.com/SonaraHQ/Sonara-API) · [**SonaPanel**](https://github.com/SonaraHQ/SonaPanel) · [**SonaPlayer**](https://github.com/SonaraHQ/SonaPlayer)
 
 </div>
 
@@ -12,19 +12,20 @@
 
 ### About
 
-SonaraHQ maintains five open-source projects for Discord music bots built on Lavalink. SonaLink sends the audio to Discord, SonaraSrc finds the tracks, SonaPlayer carries Lavaplayer fixes upstream has not released yet, SonaLyrics serves the lyrics, and Sonara-API resolves Spotify on a server you host.
+SonaraHQ maintains six open-source projects for Discord music bots built on Lavalink. SonaLink sends the audio to Discord, SonaraSrc finds the tracks, SonaLyrics serves the lyrics, Sonara-API resolves Spotify on a server you host, SonaPanel changes the SonaraSrc settings from a window, and SonaPlayer carries Lavaplayer fixes upstream has not released yet.
 
-Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc and SonaLyrics load into a stock Lavalink.
+You can take only the ones you need: SonaLink runs any Lavalink plugin, and SonaraSrc and SonaLyrics load into a stock Lavalink. SonaPanel is optional and needs SonaraSrc.
 
 ### Repositories
 
-| Repository | Language | What it is |
-|---|---|---|
-| [**SonaLink**](https://github.com/SonaraHQ/SonaLink) | Kotlin | Audio sending node for Discord, forked from Lavalink and up to date with 4.3.0. It keeps the v4 REST and WebSocket API, so Lavalink clients and plugins connect unchanged. |
-| [**SonaraSrc**](https://github.com/SonaraHQ/SonaraSrc) | Java | Lavalink plugin that loads tracks from Spotify, Apple Music, Deezer, Tidal, SoundCloud and 11 more services, and plays them directly or through mirror providers such as YouTube. Forked from PulseLink. |
-| [**SonaPlayer**](https://github.com/SonaraHQ/SonaPlayer) | Java | Fork of Lavaplayer 2.2.7 with fixes still waiting upstream. Same packages and API, published under its own JitPack coordinates. |
-| [**SonaLyrics**](https://github.com/SonaraHQ/SonaLyrics) | Java, Kotlin | Fork of LavaLyrics, the Lavalink lyrics plugin, with fixes still waiting upstream. Same packages, plugin name and API, published under its own JitPack coordinates. |
-| [**Sonara-API**](https://github.com/SonaraHQ/Sonara-API) | TypeScript | Self-hosted Spotify resolver for playlists, albums, artist top tracks, search, recommendations and lyrics, with an anonymous token endpoint. |
+| Repository | Role | Language | What it is |
+|---|---|---|---|
+| [**SonaLink**](https://github.com/SonaraHQ/SonaLink) | Server | Kotlin | Audio sending node for Discord, forked from Lavalink and up to date with 4.3.0. It keeps the v4 REST and WebSocket API, so Lavalink clients and plugins connect unchanged. |
+| [**SonaraSrc**](https://github.com/SonaraHQ/SonaraSrc) | Plugin | Java | Lavalink plugin that loads tracks from Spotify, Apple Music, Deezer, Tidal, SoundCloud and 11 more services, and plays them directly or through mirror providers such as YouTube. Forked from PulseLink. |
+| [**SonaLyrics**](https://github.com/SonaraHQ/SonaLyrics) | Plugin | Java, Kotlin | Fork of LavaLyrics, the Lavalink lyrics plugin, with fixes still waiting upstream. Same packages, plugin name and API, published under its own JitPack coordinates. |
+| [**Sonara-API**](https://github.com/SonaraHQ/Sonara-API) | Service | TypeScript | Self-hosted Spotify resolver for playlists, albums, artist top tracks, search, recommendations and lyrics, with an anonymous token endpoint. |
+| [**SonaPanel**](https://github.com/SonaraHQ/SonaPanel) | App | Rust | Native app for Windows and Linux that shows and changes the SonaraSrc settings of your nodes while they play. |
+| [**SonaPlayer**](https://github.com/SonaraHQ/SonaPlayer) | Library | Java | Fork of Lavaplayer 2.2.7 with fixes still waiting upstream. Same packages and API, published under its own JitPack coordinates. |
 
 ### What each project adds
 
@@ -44,14 +45,7 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 - Mirrored tracks play the same recording: a karaoke, sped up or remix version found by a title search no longer replaces the song.
 - Lyrics from Spotify, Deezer, LRCLIB, Genius and YouTube Music, served through SonaLyrics.
 - Logins in configured URLs go out as headers and stay out of the logs.
-
-#### SonaPlayer
-
-- Marker handlers learn about every seek, so live lyrics (with SonaLyrics) keep working after seeking backwards.
-- HTTP 308 redirects work, and partial responses no longer cut tracks short.
-- Ogg files with several streams play, including files with cover art before the audio.
-- Untagged local files use their file name as the title.
-- SoundCloud tracks play again: SoundCloud now serves them only as AAC over HLS.
+- Settings change at runtime without cutting the music, behind their own password.
 
 #### SonaLyrics
 
@@ -65,6 +59,21 @@ Each project also works alone: SonaLink runs any Lavalink plugin, and SonaraSrc 
 - No Spotify developer account needed: playlists up to 10,000 tracks, albums, search and recommendations run on anonymous tokens.
 - Responses follow the Spotify Web API format.
 - Memory and disk cache, retries, optional API key, rate limit, Prometheus metrics and a Docker image.
+
+#### SonaPanel
+
+- One window for all your nodes: apply a change to one of them or to all.
+- Keys and tokens stay on the node: the app shows whether they are filled, never their value.
+- A button copies the lines for `application.yml` that make a change permanent.
+- Eight languages, starting with the one of your system.
+
+#### SonaPlayer
+
+- Marker handlers learn about every seek, so live lyrics (with SonaLyrics) keep working after seeking backwards.
+- HTTP 308 redirects work, and partial responses no longer cut tracks short.
+- Ogg files with several streams play, including files with cover art before the audio.
+- Untagged local files use their file name as the title.
+- SoundCloud tracks play again: SoundCloud now serves them only as AAC over HLS.
 
 ### Getting started
 
@@ -89,6 +98,7 @@ lavalink:
 
 3. Configure SonaraSrc under `plugins.sonara`, using [`application.example.yml`](https://github.com/SonaraHQ/SonaraSrc/blob/main/application.example.yml) as the reference.
 4. For Spotify, host your own Sonara-API with its [README](https://github.com/SonaraHQ/Sonara-API#readme).
+5. To change the SonaraSrc settings from a window, download [SonaPanel](https://github.com/SonaraHQ/SonaPanel/releases/latest). This step is optional.
 
 Any Lavalink client connects to SonaLink, and the [Lavalink documentation](https://lavalink.dev) covers the server configuration.
 
